@@ -79,8 +79,8 @@ the values 'true' and 'false', e.g.
 If the row data is not a number, then the cell's display value will
 always be empty.
 
-* *numberInteger*: An integer value is to be displayed in the cell. If
-the row data provides a float, then the rounded value will be used.
+* *numberInteger*: An integer value is to be displayed in the cell. Use this option to force raw flow values to be rounded.
+* *numberFormat*: Format number with thousands separator (e.g. if value is 19873, then display "19,873")
 
 ==== Format Options (type=string)
 
