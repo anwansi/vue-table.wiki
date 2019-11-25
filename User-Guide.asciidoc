@@ -30,6 +30,10 @@ for row selection. When this setting is true, the column will always
 appear, and a checkbox will be displayed for each row by default.
 However, individual row data can specify that no checkbox should appear.
 
+=== (Boolean) dark
+
+Set to true for dark mode, adding a "dark" class to the root &lt;table&gt; element.
+
 === (Array) columns
 
 An array of column configuration objects, where each object must include
