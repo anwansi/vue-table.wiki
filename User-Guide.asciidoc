@@ -23,6 +23,13 @@ understands Vue component conventions and nomenclature.
 
 == Table props
 
+=== (Boolean) canSelect
+
+Determines if the table should have a separate, system-generated column
+for row selection. When this setting is true, the column will always
+appear, and a checkbox will be displayed for each row by default.
+However, individual row data can specify that no checkbox should appear.
+
 === (Array) columns
 
 An array of column configuration objects, where each object must include
@@ -94,9 +101,14 @@ title case. Title case means the following:
 word will not be capitalized, since it's likely to be an acronym or
 other unusual construction.
 
-=== (Boolean) canSelect
+==== emptyDash
 
-Determines if the table should have a separate, system-generated column
-for row selection. When this setting is true, the column will always
-appear, and a checkbox will be displayed for each row by default.
-However, individual row data can specify that no checkbox should appear.
+When true, the `emptyDash` option causes an mash entity to appear in a cell when the otherwise computed display value is null, undefined, or an empty string.
+
+==== emptyNa
+
+When true, the `emptyNa` option causes NA to appear in a cell when the otherwise computed display value is null, undefined, or an empty string.
+
+=== (Array) rows
+
+TBD
