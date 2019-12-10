@@ -34,6 +34,18 @@ However, individual row data can specify that no checkbox should appear.
 
 Set to true for dark mode, adding a "dark" class to the root &lt;table&gt; element.
 
+=== pageSizes (array)
+
+An array of numbers describing the available page sizes to expose to users.
+
+=== allowAllPages (boolean)
+
+The above pageSizes prop will expose a series of links to the user, allowing her to choose a page size for pagination.  When allowAllPage is true, "All" will be added to the series of links.
+
+=== defaultSort (array)
+
+The value of this prop must be an array to enable a default sort.  The first item in the array must be a valid column ID.  The second value is an optional boolean and determines whether the sort should be ascending (true) or descending (false).  If this value is not provided, it is assumed to be true, and the default sort will be ascending.
+
 === columns (array)
 
 An array of column configuration objects, where each object must include
