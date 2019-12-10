@@ -23,18 +23,18 @@ understands Vue component conventions and nomenclature.
 
 == Table props
 
-=== (Boolean) canSelect
+=== canSelect (boolean)
 
 Determines if the table should have a separate, system-generated column
 for row selection. When this setting is true, the column will always
 appear, and a checkbox will be displayed for each row by default.
 However, individual row data can specify that no checkbox should appear.
 
-=== (Boolean) dark
+=== dark (boolean)
 
 Set to true for dark mode, adding a "dark" class to the root &lt;table&gt; element.
 
-=== (Array) columns
+=== columns (array)
 
 An array of column configuration objects, where each object must include
 an ID (unique to the table), a name, and a type. A format object may
@@ -69,23 +69,42 @@ For example,
 ]
 ....
 
-The type is critical to sorting and must be one of three primitives:
-string, number, or boolean.
+==== id (string)
+
+The ID string must be unique to the array within the set of columns and is required for sorting, filtering, hiding, selection, and other table operations performed on columns.
+
+==== name (string)
+
+The name string is the text that will be displayed in the column header cell (&lt;th&gt;)
+
+==== type (enum)
+
+The type is critical to sorting and must be one of three primitives: 'string', 'number', or 'boolean'.
+
+==== emptyDash (boolean)
+
+When true, the `emptyDash` option causes an mdash entity to appear in a cell when the otherwise computed display value is null, undefined, or an empty string.
+
+==== emptyNa (boolean)
+
+When true, the `emptyNa` option causes NA to appear in a cell when the otherwise computed display value is null, undefined, or an empty string.
+
+==== format
 
 Optional formatting options vary by type and are as follows:
 
-==== Format Options (type=boolean)
+===== format (type=boolean)
 
 Without any format options, a cell in a boolean column will display a
 circle icon followed by text. If the row data value for the column is
 true, the icon will be green; otherwise, it will be red. The text will
 be 'True' or 'False', depending on the row data value for the column.
 
-* booleanTextMap: An object the describes the text to use for each of
-the values 'true' and 'false', e.g.
+* booleanTextMap: An object that describes the text to use instead of 'True' and 'False' for each of
+the cells' boolean values, e.g.
 `booleanTextMap : {    "true"  : "Yes",    "false" : "No" }`
 
-==== Format Options (type=number)
+===== format (type=number)
 
 If the row data is not a number, then the cell's display value will
 always be empty.
@@ -93,7 +112,7 @@ always be empty.
 * *numberInteger*: An integer value is to be displayed in the cell. Use this option to force raw flow values to be rounded.
 * *numberFormat*: Format number with thousands separator (e.g. if value is 19873, then display "19,873")
 
-==== Format Options (type=string)
+===== format (type=string)
 
 * *stringLower*: The value displayed in the cell will be lowercased.
 * *stringUpper*: The value displayed in the cell will be uppercased.
@@ -105,14 +124,6 @@ title case. Title case means the following:
 word will not be capitalized, since it's likely to be an acronym or
 other unusual construction.
 
-==== emptyDash
-
-When true, the `emptyDash` option causes an mash entity to appear in a cell when the otherwise computed display value is null, undefined, or an empty string.
-
-==== emptyNa
-
-When true, the `emptyNa` option causes NA to appear in a cell when the otherwise computed display value is null, undefined, or an empty string.
-
-=== (Array) rows
+=== rows (array)
 
 TBD
