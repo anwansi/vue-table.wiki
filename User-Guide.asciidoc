@@ -23,30 +23,114 @@ understands Vue component conventions and nomenclature.
 
 == Table props
 
-=== canSelect (boolean)
+=== canSelect
+
+|===
+| *Type* | *Default*
+| boolean | true
+|===
 
 Determines if the table should have a separate, system-generated column
 for row selection. When this setting is true, the column will always
 appear, and a checkbox will be displayed for each row by default.
 However, individual row data can specify that no checkbox should appear.
 
-=== dark (boolean)
+=== dark
+
+|===
+| *Type* | *Default*
+| boolean | false
+|===
 
 Set to true for dark mode, adding a "dark" class to the root &lt;table&gt; element.
 
-=== pageSizes (array)
+=== pageSizes
+
+|===
+| *Type* | *Default*
+| array | [10, 50, 200]
+|===
 
 An array of numbers describing the available page sizes to expose to users.
 
-=== allowAllPages (boolean)
+=== allowAllPages
+
+|===
+| *Type* | *Default*
+| boolean | true
+|===
 
 The above pageSizes prop will expose a series of links to the user, allowing her to choose a page size for pagination.  When allowAllPage is true, "All" will be added to the series of links.
 
-=== defaultSort (array)
+=== defaultSort
+
+|===
+| *Type* | *Default*
+| array | null
+|===
 
 The value of this prop must be an array to enable a default sort.  The first item in the array must be a valid column ID.  The second value is an optional boolean and determines whether the sort should be ascending (true) or descending (false).  If this value is not provided, it is assumed to be true, and the default sort will be ascending.
 
-=== columns (array)
+=== showAdd
+
+|===
+| *Type* | *Default*
+| boolean | false
+|===
+
+When true, the 'add' button is displayed.  When the 'add' button is clicked, the table emits an 'add' event.
+
+=== showRefresh
+
+|===
+| *Type* | *Default*
+| boolean | false
+|===
+
+When true, the 'refresh' button is displayed.  When the 'refresh' button is clicked, the table emits a 'refresh' event.
+
+=== enableAdd
+
+|===
+| *Type* | *Default*
+| boolean | true
+|===
+
+Controls whether the 'add' button is disabled or enabled.
+
+=== enableRefresh
+
+|===
+| *Type* | *Default*
+| boolean | true
+|===
+
+Controls whether the 'refresh' button is disabled or enabled.
+
+=== addLabel
+
+|===
+| *Type* | *Default*
+| string | Add
+|===
+
+Set the label for the 'add' button.  The label is set as a 'title' attribute on the 'add' button, causing browsers to display a tooltip when the user hovers over the button for a certain amount of time.
+
+=== refreshLabel
+
+|===
+| *Type* | *Default*
+| string | Refresh
+|===
+
+Set the label for the 'refresh' button.  The label is set as a 'title' attribute on the 'refresh' button, causing browsers to display a tooltip when the user hovers over the button for a certain amount of time.
+
+=== columns
+
+|===
+| *Type* | *Default*
+| array | []
+|===
 
 An array of column configuration objects, where each object must include
 an ID (unique to the table), a name, and a type. A format object may
@@ -137,5 +221,11 @@ word will not be capitalized, since it's likely to be an acronym or
 other unusual construction.
 
 === rows (array)
+
+|===
+| *Type* | *Default*
+| array | []
+|===
+
 
 TBD
