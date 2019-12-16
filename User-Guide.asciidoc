@@ -3,23 +3,31 @@
 
 = User Guide for vue-table Component
 
-A guiding principle behind the configuration, implementation, and
-population of any good table widget is to make a distinction between a
-cell's `value`, which is always a primitive and is used for sorting and
-filtering, and a cell's `display-value`, which is purely cosmetic.
+== Background
 
-Minimally, an application must supply a `columns` configuration to
-generate the table's columns and an array of `rowData` to populate its
-rows. The `rowData` supplies cell values and display values. In all
-cases, the display values are optional; without them, some default
-formatting treatment of the value is presented in each cell, and this
-default treatment can be controlled by the column definition.
+=== Design Principles
 
-The following documentation describes completely how to define columns
-and rows to meet most functional and formatting needs.
+==== Values
 
-Because the table is a VueJS component, it is assumed that the developer
-understands Vue component conventions and nomenclature.
+One guiding principle behind the configuration, implementation, and population of any good table widget is to make a distinction between a cell's `value`--which is always a primitive and is used for sorting, filtering, and other programmatic operations--and a cell's `display value`, which is purely cosmetic.
+
+==== Row Operations
+
+With a few exceptions, we prefer to place all actions associated with a table row in a single menu that occupies just one cell.  Other table designs might place hyperlinked text or icons in separate cells for actions like "Delete", "Edit", etc.  In our experience, this leads to a cluttered table presentation.
+
+There are, of course, exceptions.  For example, it might be useful to include an Active/Inactive toggle button in a table cell, because its primary purpose is to expose some state about the row while also giving the user a one-click way to toggle that state without the additional click required to open a menu.
+
+==== Table Operations
+
+While row menus expose row-specific operations like "Delete", "Edit", etc., table menus expose operations that apply to the corpus.  For clarity, operations like "Add", "Delete Selected", etc. are exposed through menus and buttons outside of the table.  We've seen table implementations where the boundaries between row operations and table operations are blurred, causing confusion for the user.
+
+== Introduction
+
+Minimally, an application must supply a `columns` configuration to generate the table's columns and an array of `rows` to populate its rows. The `row` array supplies primitive values and display values associated with each column. In all cases, the display values are optional; without them, some default formatting treatment of the value is presented in each cell, and this default treatment can be controlled by the column definition.
+
+The following documentation describes completely how to define columns and rows to meet most functional and formatting needs.
+
+Because the table is a VueJS component, it is assumed that the developer understands Vue component conventions and nomenclature.
 
 == Table props
 
@@ -30,10 +38,7 @@ understands Vue component conventions and nomenclature.
 | boolean | true
 |===
 
-Determines if the table should have a separate, system-generated column
-for row selection. When this setting is true, the column will always
-appear, and a checkbox will be displayed for each row by default.
-However, individual row data can specify that no checkbox should appear.
+Determines if the table should have a separate, system-generated column for row selection. When this setting is true, the column will always appear, and a checkbox will be displayed for each row by default. However, individual row data can specify that no checkbox should appear.
 
 === dark
 
@@ -132,10 +137,7 @@ Set the label for the 'refresh' button.  The label is set as a 'title' attribute
 | array | []
 |===
 
-An array of column configuration objects, where each object must include
-an ID (unique to the table), a name, and a type. A format object may
-also be included with various formatting options depending on the type.
-For example,
+An array of column configuration objects, where each object must include an ID (unique to the table), a name, and a type. A format object may also be included with various formatting options depending on the type. For example,
 
 ....
 [
@@ -191,19 +193,13 @@ Optional formatting options vary by type and are as follows:
 
 ===== format (type=boolean)
 
-Without any format options, a cell in a boolean column will display a
-circle icon followed by text. If the row data value for the column is
-true, the icon will be green; otherwise, it will be red. The text will
-be 'True' or 'False', depending on the row data value for the column.
+Without any format options, a cell in a boolean column will display a circle icon followed by text. If the row data value for the column is true, the icon will be green; otherwise, it will be red. The text will be 'True' or 'False', depending on the row data value for the column.
 
-* booleanTextMap: An object that describes the text to use instead of 'True' and 'False' for each of
-the cells' boolean values, e.g.
-`booleanTextMap : {    "true"  : "Yes",    "false" : "No" }`
+* booleanTextMap: An object that describes the text to use instead of 'True' and 'False' for each of the cells' boolean values, e.g. `booleanTextMap : {    "true"  : "Yes",    "false" : "No" }`
 
 ===== format (type=number)
 
-If the row data is not a number, then the cell's display value will
-always be empty.
+If the row data is not a number, then the cell's display value will always be empty.
 
 * *numberInteger*: An integer value is to be displayed in the cell. Use this option to force raw flow values to be rounded.
 * *numberFormat*: Format number with thousands separator (e.g. if value is 19873, then display "19,873")
@@ -212,13 +208,10 @@ always be empty.
 
 * *stringLower*: The value displayed in the cell will be lowercased.
 * *stringUpper*: The value displayed in the cell will be uppercased.
-* *stringTitle*: The value displayed in the cell will be converted to
-title case. Title case means the following:
+* *stringTitle*: The value displayed in the cell will be converted to title case. Title case means the following:
 ** Capitalize the first and last words of the string.
 ** Do not capitalize articles, conjunctions, and prepositions.
-** If any word contains capital letters after the first character, the
-word will not be capitalized, since it's likely to be an acronym or
-other unusual construction.
+** If any word contains capital letters after the first character, the word will not be capitalized, since it's likely to be an acronym or other unusual construction.
 
 === rows (array)
 
