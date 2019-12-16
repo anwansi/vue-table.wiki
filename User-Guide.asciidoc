@@ -31,14 +31,23 @@ Because the table is a VueJS component, it is assumed that the developer underst
 
 == Table props
 
-=== canSelect
+=== enableSelect
 
 |===
 | *Type* | *Default*
-| boolean | true
+| boolean | false
 |===
 
 Determines if the table should have a separate, system-generated column for row selection. When this setting is true, the column will always appear, and a checkbox will be displayed for each row by default. However, individual row data can specify that no checkbox should appear.
+
+=== enableRowMenu
+
+|===
+| *Type* | *Default*
+| boolean | false
+|===
+
+Determines if the table should have a separate, system-generated column for row menus. When this setting is true, the column will always appear, and a clickable icon will be displayed for each row by default.  Clicking the icon will open a menu of available items for each row.  Individual row data may optionally specify enableRowMenu=false to prevent the appearance of a row menu.
 
 === dark
 
