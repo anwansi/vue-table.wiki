@@ -62,6 +62,15 @@ Set the label for the 'add' button.  The label is set as a 'title' attribute on 
 
 When true, the 'Add' button is displayed, and an 'Add' menu item is added to the table menu (if exposed).  When the 'add' action is triggered, the table emits an 'add' event.
 
+=== caption
+
+|===
+| *Type* | *Default*
+| string | ""
+|===
+
+An optional string to display above the table after table action buttons
+
 === columns
 
 |===
@@ -198,6 +207,15 @@ Set the label for the 'refresh' button.  The label is set as a 'title' attribute
 |===
 
 When true, the 'Refresh' button is displayed, and an 'Refresh' menu item is added to the table menu (if exposed).  When the 'refresh' action is triggered, the table emits a 'refresh' event.
+
+=== dark
+
+|===
+| *Type* | *Default*
+| boolean | false
+|===
+
+Set to true spin the refresh button icon (if exposed) and disable all table-level buttons and menus.  Useful when performing asynchronous actions that affect the table (such as saving or deleting a row via some remote API) before updating the state data.
 
 === rowMenusOn
 
