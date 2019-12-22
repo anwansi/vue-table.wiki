@@ -31,7 +31,7 @@ Because the table is a VueJS component, it is assumed that the developer underst
 
 == Table props
 
-=== enableSelect
+=== rowSelectOn
 
 |===
 | *Type* | *Default*
@@ -40,7 +40,7 @@ Because the table is a VueJS component, it is assumed that the developer underst
 
 Determines if the table should have a separate, system-generated column for row selection. When this setting is true, the column will always appear, and a checkbox will be displayed for each row by default. However, individual row data can specify that no checkbox should appear.
 
-=== enableRowMenu
+=== rowMenusOn
 
 |===
 | *Type* | *Default*
@@ -85,7 +85,7 @@ The above pageSizes prop will expose a series of links to the user, allowing her
 
 The value of this prop must be an array to enable a default sort.  The first item in the array must be a valid column ID.  The second value is an optional boolean and determines whether the sort should be ascending (true) or descending (false).  If this value is not provided, it is assumed to be true, and the default sort will be ascending.
 
-=== showAdd
+=== addActionOn
 
 |===
 | *Type* | *Default*
@@ -94,7 +94,7 @@ The value of this prop must be an array to enable a default sort.  The first ite
 
 When true, the 'add' button is displayed.  When the 'add' button is clicked, the table emits an 'add' event.
 
-=== showRefresh
+=== refreshActionOn
 
 |===
 | *Type* | *Default*
@@ -103,7 +103,7 @@ When true, the 'add' button is displayed.  When the 'add' button is clicked, the
 
 When true, the 'refresh' button is displayed.  When the 'refresh' button is clicked, the table emits a 'refresh' event.
 
-=== enableAdd
+=== addActionEnabled
 
 |===
 | *Type* | *Default*
@@ -112,7 +112,7 @@ When true, the 'refresh' button is displayed.  When the 'refresh' button is clic
 
 Controls whether the 'add' button is disabled or enabled.
 
-=== enableRefresh
+=== refreshActionEnabled
 
 |===
 | *Type* | *Default*
