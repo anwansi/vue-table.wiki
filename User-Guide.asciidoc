@@ -21,6 +21,10 @@ There are, of course, exceptions.  For example, it might be useful to include an
 
 While row menus expose row-specific operations like "Delete", "Edit", etc., table menus expose operations that apply to the corpus.  For clarity, operations like "Add", "Delete Selected", etc. are exposed through menus and buttons outside of the table.  We've seen table implementations where the boundaries between row operations and table operations are blurred, causing confusion for the user.
 
+==== Table Interactions
+
+We've seen table designs that allow the user to resize columns, but we believe this actually detracts from usability rather than enhancing.  HTML tables already optimize the sizing of cell content, and attempting to interfere with that natural sizing is rarely necessary.
+
 == Introduction
 
 Minimally, an application must supply a `columns` configuration to generate the table's columns and an array of `rows` to populate its rows. The `row` array supplies primitive values and display values associated with each column. In all cases, the display values are optional; without them, some default formatting treatment of the value is presented in each cell, and this default treatment can be controlled by the column definition.
