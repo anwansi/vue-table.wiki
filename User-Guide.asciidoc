@@ -7,7 +7,7 @@
 
 === Design Principles
 
-==== Values
+==== Cell Values
 
 One guiding principle behind the configuration, implementation, and population of any good table widget is to make a distinction between a cell's `value`--which is always a primitive and is used for sorting, filtering, and other programmatic operations--and a cell's `display value`, which is purely cosmetic.
 
